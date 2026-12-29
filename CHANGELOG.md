@@ -1,3 +1,14 @@
+## 1.3.5 — 2026-12-29
+
+**DSH 0.4 上整个插件起不来：一直 pending（等 timer 服务）**
+
+- 🐞 **DSH 0.4 把 `timer` 服务改名成了 `std:timer`**，而朗读桥还在 `inject` 里写着 `'timer'` ——
+  宿主一直在等一个不存在的服务，插件永远 `pending (waiting for service: timer)`：不朗读、设置页也打不开。
+  现在**不再依赖 timer 服务**：那个 1.5 秒的扫描改用 Node 自带的 `setInterval`，
+  清理仍走 `ctx.effect`（卸载 / 重载时自动 clearInterval），并 `unref()`。
+  这样 0.2 / 0.3 / 0.4 都能跑。
+- 🧪 新增 `tests/定时器兼容.test.mjs` 2 条（静态检查 inject 与 setInterval）。
+
 ## 1.3.4 — 2026-11-17
 
 **「一键更新」在部分宿主上点不动**
